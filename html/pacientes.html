@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pacientes | Reabilita+</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/paginas.css">
+
+    <script src="javascript/dados.js" defer></script>
+    <script src="javascript/menu.js" defer></script>
+    <script src="javascript/pacientes.js" defer></script>
+</head>
+
+<body class="painel">
+
+    <header class="painel-topo">
+        <button class="botao-menu" id="abrir-menu" type="button" aria-label="Abrir ou fechar o menu">&#9776;</button>
+        <span class="marca">Reabilita<span>+</span></span>
+    </header>
+
+    <div class="fundo-menu" id="fundo-menu"></div>
+
+    <aside class="menu-lateral" aria-label="Menu principal">
+        <a class="marca" href="inicio.html">Reabilita<span>+</span></a>
+
+        <nav class="menu-nav">
+            <a href="inicio.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+                Início
+            </a>
+            <a class="ativo" href="pacientes.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg>
+                Pacientes
+            </a>
+            <a href="relatorio.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                Relatório
+            </a>
+            <a href="conta.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.2 3.8-6.5 8-6.5s7.3 2.3 8 6.5"/></svg>
+                Minha conta
+            </a>
+        </nav>
+
+        <div class="menu-rodape">
+            <span class="menu-usuario" id="nome-usuario"></span>
+            <button type="button" class="botao-sair" id="sair">Sair</button>
+        </div>
+    </aside>
+
+    <main class="painel-conteudo">
+        <div class="painel-miolo">
+
+            <header class="pagina-topo">
+                <div>
+                    <h1>Pacientes</h1>
+                    <p>Fichas, evolução e sessões de cada paciente.</p>
+                </div>
+                <div class="ferramentas">
+                    <input class="busca" type="search" id="busca" placeholder="Buscar por nome ou queixa" aria-label="Buscar paciente">
+                    <button type="button" class="botao" id="btn-novo">Novo paciente</button>
+                </div>
+            </header>
+
+            <section class="vazio" id="aviso" hidden>
+                <h2 id="aviso-titulo"></h2>
+                <p id="aviso-texto"></p>
+            </section>
+
+            <div class="grade-pacientes" id="lista-pacientes"></div>
+
+            <!-- cadastro e edição da ficha -->
+            <dialog id="dialogo-form" aria-labelledby="titulo-form">
+                <form class="dialogo-form" id="form-paciente" novalidate>
+                    <div class="dialogo-topo">
+                        <h2 id="titulo-form">Novo paciente</h2>
+                        <button type="button" class="fechar" data-fechar aria-label="Fechar">&times;</button>
+                    </div>
+
+                    <div class="dialogo-corpo">
+                        <div id="erros-form" class="alerta-erro" role="alert" hidden></div>
+                        <input type="hidden" name="idPaciente">
+
+                        <div class="form-grade">
+                            <div class="campo campo-largo">
+                                <label for="nome">Nome completo</label>
+                                <input type="text" id="nome" name="nome" maxlength="150" required>
+                            </div>
+                            <div class="campo">
+                                <label for="nascimento">Data de nascimento</label>
+                                <input type="date" id="nascimento" name="nascimento">
+                            </div>
+                            <div class="campo">
+                                <label for="telefone">Telefone</label>
+                                <input type="tel" id="telefone" name="telefone" maxlength="20" autocomplete="off">
+                            </div>
+                            <div class="campo">
+                                <label for="valorSessao">Valor da sessão (R$)</label>
+                                <input type="number" id="valorSessao" name="valorSessao" min="0" step="0.01" inputmode="decimal" required>
+                            </div>
+                            <div class="campo">
+                                <label for="metodo">Método de tratamento</label>
+                                <input type="text" id="metodo" name="metodo" maxlength="100">
+                            </div>
+                            <div class="campo campo-largo">
+                                <label for="queixa">Queixa principal</label>
+                                <textarea id="queixa" name="queixa" maxlength="500" required></textarea>
+                            </div>
+                            <div class="campo campo-largo">
+                                <label for="observacoes">Intolerâncias e observações</label>
+                                <textarea id="observacoes" name="observacoes" maxlength="500"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="dialogo-rodape">
+                        <button type="button" class="botao botao-secundario" data-fechar>Cancelar</button>
+                        <button type="submit" class="botao">Salvar</button>
+                    </div>
+                </form>
+            </dialog>
+
+            <!-- ficha do paciente e histórico de sessões -->
+            <dialog id="dialogo-detalhe" aria-labelledby="detalhe-nome">
+                <div class="dialogo-topo">
+                    <h2 id="detalhe-nome"></h2>
+                    <button type="button" class="fechar" data-fechar aria-label="Fechar">&times;</button>
+                </div>
+
+                <div class="dialogo-corpo">
+                    <dl class="ficha" id="detalhe-ficha"></dl>
+
+                    <h3>Registrar sessão</h3>
+                    <form class="form-sessao" id="form-sessao" novalidate>
+                        <div class="campo">
+                            <label for="dataSessao">Data</label>
+                            <input type="date" id="dataSessao" name="dataSessao" required>
+                        </div>
+                        <div class="campo">
+                            <label for="situacao">Situação</label>
+                            <select id="situacao" name="situacao">
+                                <option value="REALIZADA">Realizada</option>
+                                <option value="AGENDADA">Agendada</option>
+                                <option value="DESMARCADA">Desmarcada</option>
+                            </select>
+                        </div>
+                        <div class="campo" id="campo-evolucao">
+                            <label for="evolucao">Evolução</label>
+                            <select id="evolucao" name="evolucao">
+                                <option value="VERDE">Muito avanço</option>
+                                <option value="AMARELO">Avanço limitado</option>
+                                <option value="VERMELHO">Atenção</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="botao botao-pequeno">Adicionar</button>
+                    </form>
+                    <div id="erros-sessao" class="alerta-erro" role="alert" hidden style="margin-top: 0.8rem"></div>
+
+                    <h3>Histórico de sessões</h3>
+                    <ul class="lista-sessoes" id="detalhe-sessoes"></ul>
+                </div>
+
+                <div class="dialogo-rodape">
+                    <button type="button" class="botao botao-perigo" id="btn-excluir">Excluir paciente</button>
+                    <button type="button" class="botao botao-secundario" id="btn-editar">Editar ficha</button>
+                </div>
+            </dialog>
+        </div>
+    </main>
+
+</body>
+</html>

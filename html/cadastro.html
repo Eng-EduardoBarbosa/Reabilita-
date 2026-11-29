@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Criar conta | Reabilita+</title>
+    <link rel="stylesheet" href="css/style.css">
+<script src="javascript/app.js" defer></script>
+</head>
+<body>
+    <div class="acesso">
+
+        <aside class="acesso-lado">
+            <a class="marca" href="index.html">Reabilita<span>+</span></a>
+            <div>
+                <div class="coluna-animada" data-coluna></div>
+                <h2>Comece a acompanhar a evolução.</h2>
+                <p>Crie sua conta de fisioterapeuta e cadastre o primeiro paciente em minutos.</p>
+            </div>
+            <small>Reabilita+ | UMC</small>
+        </aside>
+
+        <main class="acesso-form-area">
+            <section class="acesso-caixa">
+                <a class="voltar" href="index.html">&larr; Voltar ao início</a>
+                <h1>Criar conta</h1>
+                <p class="subtitulo">Cadastro do fisioterapeuta.</p>
+
+                <div id="erros" class="alerta-erro" role="alert" hidden></div>
+
+                <form id="form-cadastro" novalidate>
+                    <div class="campo">
+                        <label for="nome">Nome completo</label>
+                        <input type="text" id="nome" name="nome" autocomplete="name" maxlength="150" required autofocus>
+                    </div>
+
+                    <div class="campo">
+                        <label for="login">Usuário</label>
+                        <input type="text" id="login" name="login" autocomplete="username" maxlength="50" required>
+                    </div>
+
+                    <div class="campo campo-senha">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha" name="senha" autocomplete="new-password" minlength="6" maxlength="64" required>
+                        <button type="button" class="ver-senha" data-alvo="senha">Mostrar</button>
+                        <div class="forca" aria-hidden="true"><span></span></div>
+                        <p class="forca-texto" aria-live="polite"></p>
+                    </div>
+
+                    <div class="campo campo-senha">
+                        <label for="confirmar">Confirmar senha</label>
+                        <input type="password" id="confirmar" name="confirmar" autocomplete="new-password" minlength="6" maxlength="64" required>
+                        <button type="button" class="ver-senha" data-alvo="confirmar">Mostrar</button>
+                    </div>
+
+                    <button type="submit" class="botao botao-bloco">Criar conta</button>
+                </form>
+
+                <p class="rodape-caixa">Já tem conta? <a href="login.html">Entrar</a></p>
+            </section>
+        </main>
+
+    </div>
+</body>
+</html>

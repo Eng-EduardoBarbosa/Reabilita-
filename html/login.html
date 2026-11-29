@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Entrar | Reabilita+</title>
+   <link rel="stylesheet" href="css/style.css">
+<script src="javascript/app.js" defer></script>
+</head>
+<body>
+    <div class="acesso">
+
+        <aside class="acesso-lado">
+            <a class="marca" href="index.html">Reabilita<span>+</span></a>
+            <div>
+                <div class="coluna-animada" data-coluna></div>
+                <h2>Bem-vindo de volta.</h2>
+                <p>Seus pacientes e as sessões da semana estão esperando.</p>
+            </div>
+            <small>Reabilita+ | UMC</small>
+        </aside>
+
+        <main class="acesso-form-area">
+            <section class="acesso-caixa">
+                <a class="voltar" href="index.html">&larr; Voltar ao início</a>
+                <h1>Entrar</h1>
+                <p class="subtitulo">Use seu usuário e senha para acessar o painel.</p>
+
+                <div id="erros" class="alerta-erro" role="alert" hidden></div>
+
+                <form id="form-login" novalidate>
+                    <div class="campo">
+                        <label for="login">Usuário</label>
+                        <input type="text" id="login" name="login" autocomplete="username" required autofocus>
+                    </div>
+
+                    <div class="campo campo-senha">
+                        <label for="senha">Senha</label>
+                        <input type="password" id="senha" name="senha" autocomplete="current-password" required>
+                        <button type="button" class="ver-senha" data-alvo="senha">Mostrar</button>
+                    </div>
+
+                    <button type="submit" class="botao botao-bloco">Entrar</button>
+                </form>
+
+                <p class="rodape-caixa">Primeiro acesso? <a href="cadastro.html">Criar conta</a></p>
+            </section>
+        </main>
+
+    </div>
+</body>
+</html>

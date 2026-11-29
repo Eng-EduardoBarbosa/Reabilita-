@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Minha conta | Reabilita+</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/paginas.css">
+
+    <script src="javascript/dados.js" defer></script>
+    <script src="javascript/menu.js" defer></script>
+    <script src="javascript/conta.js" defer></script>
+</head>
+
+<body class="painel">
+
+    <header class="painel-topo">
+        <button class="botao-menu" id="abrir-menu" type="button" aria-label="Abrir ou fechar o menu">&#9776;</button>
+        <span class="marca">Reabilita<span>+</span></span>
+    </header>
+
+    <div class="fundo-menu" id="fundo-menu"></div>
+
+    <aside class="menu-lateral" aria-label="Menu principal">
+        <a class="marca" href="inicio.html">Reabilita<span>+</span></a>
+
+        <nav class="menu-nav">
+            <a href="inicio.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+                Início
+            </a>
+            <a href="pacientes.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg>
+                Pacientes
+            </a>
+            <a href="relatorio.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                Relatório
+            </a>
+            <a class="ativo" href="conta.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.2 3.8-6.5 8-6.5s7.3 2.3 8 6.5"/></svg>
+                Minha conta
+            </a>
+        </nav>
+
+        <div class="menu-rodape">
+            <span class="menu-usuario" id="nome-usuario"></span>
+            <button type="button" class="botao-sair" id="sair">Sair</button>
+        </div>
+    </aside>
+
+    <main class="painel-conteudo">
+        <div class="painel-miolo">
+
+            <header class="pagina-topo">
+                <div>
+                    <h1>Minha conta</h1>
+                    <p>Seus dados de acesso e o controle das suas informações.</p>
+                </div>
+            </header>
+
+            <div class="conta-grade">
+                <section class="conta-resumo">
+                    <span class="avatar" id="resumo-avatar"></span>
+                    <div>
+                        <h2 id="resumo-nome"></h2>
+                        <p id="resumo-login"></p>
+                    </div>
+                    <div class="conta-numeros">
+                        <div><strong id="resumo-pacientes">0</strong><span>Pacientes</span></div>
+                        <div><strong id="resumo-realizadas">0</strong><span>Realizadas</span></div>
+                        <div><strong id="resumo-sessoes">0</strong><span>Sessões</span></div>
+                    </div>
+                </section>
+
+                <section class="cartao-form">
+                    <h2>Dados pessoais</h2>
+                    <p>O usuário é o que você usa para entrar e não pode ser alterado.</p>
+                    <div id="msg-nome" hidden></div>
+                    <form id="form-nome" novalidate>
+                        <div class="campo">
+                            <label for="nome">Nome completo</label>
+                            <input type="text" id="nome" name="nome" maxlength="150" autocomplete="name" required>
+                        </div>
+                        <div class="campo">
+                            <label for="usuario">Usuário</label>
+                            <input type="text" id="usuario" name="usuario" readonly>
+                        </div>
+                        <button type="submit" class="botao">Salvar nome</button>
+                    </form>
+                </section>
+
+                <section class="cartao-form">
+                    <h2>Alterar senha</h2>
+                    <p>Use de 6 a 64 caracteres. Misturar letras, números e símbolos deixa a senha mais forte.</p>
+                    <div id="msg-senha" hidden></div>
+                    <form id="form-senha" novalidate>
+                        <div class="campo">
+                            <label for="atual">Senha atual</label>
+                            <input type="password" id="atual" name="atual" autocomplete="current-password" required>
+                        </div>
+                        <div class="campo">
+                            <label for="nova">Nova senha</label>
+                            <input type="password" id="nova" name="nova" autocomplete="new-password" minlength="6" maxlength="64" required>
+                        </div>
+                        <div class="campo">
+                            <label for="confirmar">Confirmar nova senha</label>
+                            <input type="password" id="confirmar" name="confirmar" autocomplete="new-password" required>
+                        </div>
+                        <button type="submit" class="botao">Alterar senha</button>
+                    </form>
+                </section>
+
+                <section class="cartao-form">
+                    <h2>Meus dados</h2>
+                    <p>Baixe uma cópia dos seus pacientes e sessões em um arquivo JSON.</p>
+                    <button type="button" class="botao botao-secundario" id="btn-exportar">Baixar cópia dos dados</button>
+                </section>
+
+                <section class="cartao-form zona-perigo">
+                    <h2>Excluir conta</h2>
+                    <p>Apaga a conta, os pacientes e as sessões deste navegador. Não dá para desfazer.</p>
+                    <div id="msg-excluir" hidden></div>
+                    <button type="button" class="botao botao-perigo" id="btn-excluir-conta">Excluir minha conta</button>
+                </section>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

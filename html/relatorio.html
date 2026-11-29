@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Relatório | Reabilita+</title>
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/paginas.css">
+
+    <script src="javascript/dados.js" defer></script>
+    <script src="javascript/menu.js" defer></script>
+    <script src="javascript/relatorio.js" defer></script>
+</head>
+
+<body class="painel">
+
+    <header class="painel-topo">
+        <button class="botao-menu" id="abrir-menu" type="button" aria-label="Abrir ou fechar o menu">&#9776;</button>
+        <span class="marca">Reabilita<span>+</span></span>
+    </header>
+
+    <div class="fundo-menu" id="fundo-menu"></div>
+
+    <aside class="menu-lateral" aria-label="Menu principal">
+        <a class="marca" href="inicio.html">Reabilita<span>+</span></a>
+
+        <nav class="menu-nav">
+            <a href="inicio.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8v10a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/></svg>
+                Início
+            </a>
+            <a href="pacientes.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.6-3.6 3.2-5.5 6.5-5.5s5.9 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14.8c1.8.7 3 2.4 3.5 5.2"/></svg>
+                Pacientes
+            </a>
+            <a class="ativo" href="relatorio.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>
+                Relatório
+            </a>
+            <a href="conta.html">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c.7-4.2 3.8-6.5 8-6.5s7.3 2.3 8 6.5"/></svg>
+                Minha conta
+            </a>
+        </nav>
+
+        <div class="menu-rodape">
+            <span class="menu-usuario" id="nome-usuario"></span>
+            <button type="button" class="botao-sair" id="sair">Sair</button>
+        </div>
+    </aside>
+
+    <main class="painel-conteudo">
+        <div class="painel-miolo">
+
+            <header class="pagina-topo">
+                <div>
+                    <h1>Relatório mensal</h1>
+                    <p>Resultados de <strong id="titulo-mes"></strong></p>
+                </div>
+                <div class="ferramentas sem-impressao" id="filtros">
+                    <div class="filtro-mes">
+                        <button type="button" class="seta" id="mes-anterior" aria-label="Mês anterior">&lsaquo;</button>
+                        <select id="mes" aria-label="Escolher o mês"></select>
+                        <button type="button" class="seta" id="mes-proximo" aria-label="Próximo mês">&rsaquo;</button>
+                    </div>
+                    <button type="button" class="botao botao-secundario" id="btn-imprimir">Imprimir / salvar PDF</button>
+                </div>
+            </header>
+
+            <section class="vazio" id="vazio" hidden>
+                <h2>Ainda não há dados para o relatório</h2>
+                <p>Cadastre pacientes e registre as sessões para ver os resultados de cada mês.</p>
+                <a class="botao" href="pacientes.html">Ir para Pacientes</a>
+            </section>
+
+            <div id="conteudo">
+                <section class="indicadores indicadores-cinco">
+                    <article class="indicador indicador-destaque">
+                        <span class="indicador-nome">Lucro do mês</span>
+                        <strong id="rel-lucro">R$ 0,00</strong>
+                    </article>
+                    <article class="indicador" style="--cor: var(--petroleo-3)">
+                        <span class="indicador-nome">Sessões realizadas</span>
+                        <strong id="rel-realizadas">0</strong>
+                    </article>
+                    <article class="indicador" style="--cor: #D64545">
+                        <span class="indicador-nome">Sessões desmarcadas</span>
+                        <strong id="rel-desmarcadas">0</strong>
+                    </article>
+                    <article class="indicador" style="--cor: var(--menta)">
+                        <span class="indicador-nome">Pacientes atendidos</span>
+                        <strong id="rel-atendidos">0</strong>
+                    </article>
+                    <article class="indicador" style="--cor: #F2B01E">
+                        <span class="indicador-nome">Comparecimento</span>
+                        <strong id="rel-taxa">—</strong>
+                    </article>
+                </section>
+
+                <section class="relatorio-grade">
+                    <article class="cartao-grafico">
+                        <h2>Lucro por paciente</h2>
+                        <p>Quanto cada paciente gerou no mês.</p>
+                        <ul class="barras-h" id="barras-pacientes"></ul>
+                    </article>
+
+                    <article class="cartao-grafico">
+                        <h2>Atendimentos por dia</h2>
+                        <p>Sessões realizadas e desmarcadas em cada dia.</p>
+                        <ul class="legenda">
+                            <li><span class="amostra" style="background: var(--petroleo-3)"></span>Realizadas</li>
+                            <li><span class="amostra" style="background: var(--laranja)"></span>Desmarcadas</li>
+                        </ul>
+                        <div class="dias" id="dias"></div>
+                    </article>
+                </section>
+
+                <section class="cartao-grafico">
+                    <h2>Sessões do mês</h2>
+                    <p>Lista completa, em ordem de data.</p>
+                    <div class="tabela-rolagem">
+                        <table class="tabela">
+                            <thead>
+                                <tr>
+                                    <th>Data</th>
+                                    <th>Paciente</th>
+                                    <th>Situação</th>
+                                    <th>Evolução</th>
+                                    <th class="num">Valor</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-corpo"></tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="4">Total do mês</td>
+                                    <td class="num" id="total-mes">R$ 0,00</td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Reabilita+: gestão de pacientes, sessões e evolução para fisioterapeutas.">
+    <title>Reabilita+ | Gestão para fisioterapeutas</title>
+    <link rel="stylesheet" href="css/style.css">
+<script src="javascript/app.js" defer></script>
+</head>
+<body>
+
+    <header class="topo">
+        <div class="container topo-interno">
+            <a class="marca" href="index.html">Reabilita<span>+</span></a>
+            <button class="botao-menu" type="button" aria-label="Abrir o menu" aria-expanded="false">&#9776;</button>
+            <nav class="topo-menu" aria-label="Menu principal">
+                <a href="#sobre">O projeto</a>
+                <a href="#recursos">Recursos</a>
+                <a href="#tecnologia">Tecnologia</a>
+                <a href="login.html">Entrar</a>
+                <a class="botao" href="cadastro.html">Criar conta</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="heroi">
+            <div class="container heroi-grade">
+                <div>
+                    <span class="etiqueta">Gestão em fisioterapia</span>
+                    <h1>Cada sessão conta. <em>Cada avanço também.</em></h1>
+                    <p>Pacientes, fichas de avaliação, sessões e resultados do mês reunidos em um só lugar,
+                       para o fisioterapeuta gastar o tempo com quem precisa dele.</p>
+                    <div class="heroi-acoes">
+                        <a class="botao" href="cadastro.html">Começar agora</a>
+                        <a class="botao botao-contorno" href="#sobre">Conhecer o projeto</a>
+                    </div>
+
+                    <svg class="pulso" viewBox="0 0 400 60" aria-hidden="true">
+                        <path class="batimento" pathLength="420"
+                              d="M0 30 H120 L140 30 L152 8 L168 52 L182 18 L192 30 H400"/>
+                    </svg>
+                </div>
+
+                <div class="coluna-animada" data-coluna></div>
+            </div>
+        </section>
+
+        <section class="secao" id="sobre">
+            <div class="container">
+                <div class="secao-titulo revelar">
+                    <span class="etiqueta etiqueta-escura">Sobre o projeto</span>
+                    <h2>Por que o Reabilita+ existe</h2>
+                </div>
+
+                <div class="sobre-grade">
+                    <div class="sobre-texto revelar">
+                        <p>O acompanhamento de um paciente de fisioterapia acontece ao longo de semanas ou meses.
+                           A queixa do primeiro dia, o que foi tentado em cada sessão e como o corpo respondeu
+                           precisam estar à mão, e é comum que isso fique espalhado entre cadernos, planilhas e mensagens.</p>
+                        <p>O Reabilita+ nasceu para organizar esse caminho. O fisioterapeuta cadastra o paciente,
+                           registra a ficha de avaliação com queixa, plano terapêutico e exames, e depois anota cada sessão
+                           com um indicador simples de evolução.</p>
+                        <p>No fim do mês, os números já estão prontos: quantas sessões foram realizadas,
+                           quantas foram desmarcadas, quantos pacientes passaram pela agenda e quanto foi faturado.</p>
+                    </div>
+
+                    <blockquote class="sobre-destaque revelar">
+                        Menos tempo procurando anotações, mais tempo olhando a evolução de cada paciente.
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <section class="secao secao-escura" id="recursos">
+            <div class="container">
+                <div class="secao-titulo revelar">
+                    <h2>O que o sistema faz</h2>
+                    <p>Quatro áreas que acompanham o dia a dia do consultório.</p>
+                </div>
+
+                <div class="cartoes">
+                    <article class="cartao revelar">
+                        <span class="cartao-numero">1</span>
+                        <h3>Pacientes e fichas</h3>
+                        <p>Dados pessoais, queixa principal, método de tratamento, intolerâncias, CIDs e exames complementares.</p>
+                    </article>
+                    <article class="cartao revelar">
+                        <span class="cartao-numero">2</span>
+                        <h3>Sessões</h3>
+                        <p>Agenda de cada paciente com status de realizada, agendada ou desmarcada, e o planejamento da próxima.</p>
+                    </article>
+                    <article class="cartao revelar">
+                        <span class="cartao-numero">3</span>
+                        <h3>Evolução em cores</h3>
+                        <p>Um indicador verde, amarelo ou vermelho em cada sessão mostra o ritmo do avanço de relance.</p>
+                    </article>
+                    <article class="cartao revelar">
+                        <span class="cartao-numero">4</span>
+                        <h3>Relatório mensal</h3>
+                        <p>Lucro, sessões realizadas, desmarcações e pacientes atendidos, em números e gráficos.</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+       <section class="secao" id="tecnologia">
+    <div class="container">
+        <div class="secao-titulo revelar">
+            <h2>Projeto acadêmico</h2>
+            <p>Universidade de Mogi das Cruzes — UMC.</p>
+        </div>
+    </div>
+</section>
+</main>
+
+<footer class="rodape">
+    <div class="container rodape-interno">
+        <span>Reabilita+ | Projeto acadêmico UMC</span>
+    </div>
+</footer>
+
+</body>
+</html>
